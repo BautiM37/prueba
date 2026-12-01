@@ -1,92 +1,92 @@
 export const INITIAL_DAYS = [
   {
     date: '2027-01-29',
-    activity: 'Llegada a Orlando & Supermercado',
-    openingHours: 'Check-in 15:00',
+    activity: 'Epcot',
+    openingHours: 'Llegamos 10:55 · 09:00 - 21:00',
     image:
-      'https://images.unsplash.com/photo-1575089776834-8be34696ffb9?auto=format&fit=crop&w=900&q=80',
+      'https://images.unsplash.com/photo-1505832018823-50331d70d237?auto=format&fit=crop&w=900&q=80',
   },
   {
     date: '2027-01-30',
+    activity: 'Animal Kingdom',
+    openingHours: '08:00 - 19:00',
+    image:
+      'https://images.unsplash.com/photo-1534274988757-a28bf1a57c17?auto=format&fit=crop&w=900&q=80',
+  },
+  {
+    date: '2027-01-31',
+    activity: 'Outlet',
+    openingHours: '10:00 - 21:00',
+    image:
+      'https://images.unsplash.com/photo-1555529669-e69e7aa0ba9a?auto=format&fit=crop&w=900&q=80',
+  },
+  {
+    date: '2027-02-01',
+    activity: 'Hollywood Studios',
+    openingHours: '09:00 - 21:00',
+    image:
+      'https://images.unsplash.com/photo-1608889175123-8ee362201f81?auto=format&fit=crop&w=900&q=80',
+  },
+  {
+    date: '2027-02-02',
+    activity: 'Libre',
+    openingHours: 'Día libre',
+    image:
+      'https://images.unsplash.com/photo-1565958011703-44f9829ba187?auto=format&fit=crop&w=900&q=80',
+  },
+  {
+    date: '2027-02-03',
     activity: 'Magic Kingdom',
     openingHours: '09:00 - 22:00',
     image:
       'https://images.unsplash.com/photo-1597466599360-3b9775841aec?auto=format&fit=crop&w=900&q=80',
   },
   {
-    date: '2027-01-31',
-    activity: 'Universal Studios Florida',
+    date: '2027-02-04',
+    activity: 'Universal Studios',
     openingHours: '09:00 - 21:00',
     image:
       'https://images.unsplash.com/photo-1618944847828-82e943c3bdb7?auto=format&fit=crop&w=900&q=80',
   },
   {
-    date: '2027-02-01',
-    activity: 'Islands of Adventure',
-    openingHours: '09:00 - 21:00',
-    image:
-      'https://images.unsplash.com/photo-1513889961551-628c1e5e2ee9?auto=format&fit=crop&w=900&q=80',
-  },
-  {
-    date: '2027-02-02',
-    activity: 'EPCOT',
-    openingHours: '09:00 - 21:00',
-    image:
-      'https://images.unsplash.com/photo-1505832018823-50331d70d237?auto=format&fit=crop&w=900&q=80',
-  },
-  {
-    date: '2027-02-03',
-    activity: 'Día de Descanso & Outlets',
+    date: '2027-02-05',
+    activity: 'Outlet',
     openingHours: '10:00 - 21:00',
     image:
       'https://images.unsplash.com/photo-1555529669-e69e7aa0ba9a?auto=format&fit=crop&w=900&q=80',
   },
   {
-    date: '2027-02-04',
-    activity: 'Disney’s Hollywood Studios',
+    date: '2027-02-06',
+    activity: 'Island of Adventure',
     openingHours: '09:00 - 21:00',
-    image:
-      'https://images.unsplash.com/photo-1608889175123-8ee362201f81?auto=format&fit=crop&w=900&q=80',
-  },
-  {
-    date: '2027-02-05',
-    activity: 'Universal Epic Universe',
-    openingHours: '09:00 - 22:00',
     image:
       'https://images.unsplash.com/photo-1513889961551-628c1e5e2ee9?auto=format&fit=crop&w=900&q=80',
   },
   {
-    date: '2027-02-06',
-    activity: 'Disney’s Animal Kingdom',
-    openingHours: '08:00 - 19:00',
+    date: '2027-02-07',
+    activity: 'Epic Universe',
+    openingHours: '09:00 - 22:00',
     image:
-      'https://images.unsplash.com/photo-1534274988757-a28bf1a57c17?auto=format&fit=crop&w=900&q=80',
+      'https://images.unsplash.com/photo-1575089776834-8be34696ffb9?auto=format&fit=crop&w=900&q=80',
   },
   {
-    date: '2027-02-07',
-    activity: 'Disney Springs & Pileta',
-    openingHours: '10:00 - 23:00',
+    date: '2027-02-08',
+    activity: 'Epic Universe',
+    openingHours: '09:00 - 22:00',
+    image:
+      'https://images.unsplash.com/photo-1575089776834-8be34696ffb9?auto=format&fit=crop&w=900&q=80',
+  },
+  {
+    date: '2027-02-09',
+    activity: 'Libre',
+    openingHours: 'Día libre',
     image:
       'https://images.unsplash.com/photo-1565958011703-44f9829ba187?auto=format&fit=crop&w=900&q=80',
   },
   {
-    date: '2027-02-08',
-    activity: 'Universal Park-to-Park',
-    openingHours: '09:00 - 21:00',
-    image:
-      'https://images.unsplash.com/photo-1618944847828-82e943c3bdb7?auto=format&fit=crop&w=900&q=80',
-  },
-  {
-    date: '2027-02-09',
-    activity: 'Magic Kingdom (Último día)',
-    openingHours: '09:00 - 22:00',
-    image:
-      'https://images.unsplash.com/photo-1597466599360-3b9775841aec?auto=format&fit=crop&w=900&q=80',
-  },
-  {
     date: '2027-02-10',
     activity: 'Vuelo de Regreso',
-    openingHours: 'Check-out 11:00',
+    openingHours: 'Nos vamos 13:05 (1:05pm)',
     image:
       'https://images.unsplash.com/photo-1436491865332-7a61a109cc05?auto=format&fit=crop&w=900&q=80',
   },

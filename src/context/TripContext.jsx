@@ -11,6 +11,7 @@ import {
 import { db, isFirebaseConfigured } from '../lib/firebase';
 import { INITIAL_DAYS, INITIAL_MEALS, INITIAL_PRODUCTS } from '../data/seedData';
 import { generateId } from '../lib/utils';
+import { fetchUniversalClosures } from '../lib/universalClosures';
 
 const STORAGE_KEYS = {
   products: 'orlando2027_products',
@@ -51,6 +52,11 @@ export function TripProvider({ children }) {
   );
   const [loading, setLoading] = useState(isFirebaseConfigured);
   const seededRef = useRef(false);
+
+  // Fetch Universal Orlando closures once per app open
+  useEffect(() => {
+    fetchUniversalClosures().catch(() => {});
+  }, []);
 
   useEffect(() => {
     if (!isFirebaseConfigured || !db) return;

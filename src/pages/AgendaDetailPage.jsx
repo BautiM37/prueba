@@ -15,6 +15,7 @@ import { useTrip } from '../context/TripContext';
 import { parseTripDate } from '../lib/utils';
 import PageHeader from '../components/PageHeader';
 import ImagePicker from '../components/ImagePicker';
+import UniversalClosuresCard from '../components/UniversalClosuresCard';
 
 function MealSlotCard({ label, icon: Icon, iconBg, slotMeals }) {
   return (
@@ -312,6 +313,9 @@ export default function AgendaDetailPage() {
                 </div>
               </div>
             </div>
+
+            {/* Universal temporary closures (auto-shown on Universal parks) */}
+            <UniversalClosuresCard day={day} />
 
             {/* Noon & Night meals */}
             <MealSlotCard
