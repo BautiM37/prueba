@@ -21,6 +21,7 @@ const INITIAL_FORM = {
   price: '',
   quantity: '1',
   image: '',
+  productUrl: '',
   nutrition: emptyNutrition(),
 };
 
@@ -60,6 +61,7 @@ export default function ComprasPage() {
         price: Number(form.price),
         quantity: Math.max(1, Number(form.quantity) || 1),
         image: form.image.trim(),
+        productUrl: form.productUrl.trim(),
         nutrition: form.nutrition,
       });
       setForm(INITIAL_FORM);
@@ -280,6 +282,19 @@ export default function ComprasPage() {
             value={form.image}
             onChange={(img) => setForm({ ...form, image: img })}
           />
+
+          <div>
+            <label className="block text-xs font-semibold text-slate-600 uppercase tracking-wide mb-1">
+              Link del producto (opcional)
+            </label>
+            <input
+              type="url"
+              placeholder="https://www.walmart.com/ip/..."
+              value={form.productUrl}
+              onChange={(e) => setForm({ ...form, productUrl: e.target.value })}
+              className="w-full px-3 py-2.5 rounded-xl border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-brand-500"
+            />
+          </div>
 
           <NutritionFields
             value={form.nutrition}

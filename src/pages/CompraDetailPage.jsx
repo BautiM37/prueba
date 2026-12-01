@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import { useNavigate, useParams } from 'react-router-dom';
-import { Pencil, Check, ShoppingBag, Trash2, X } from 'lucide-react';
+import { Pencil, Check, ShoppingBag, Trash2, X, ExternalLink } from 'lucide-react';
 import { useTrip } from '../context/TripContext';
 import { emptyNutrition, formatCurrency } from '../lib/utils';
 import PageHeader from '../components/PageHeader';
@@ -24,6 +24,7 @@ export default function CompraDetailPage() {
         price: String(product.price ?? 0),
         quantity: String(product.quantity ?? 1),
         image: product.image || '',
+        productUrl: product.productUrl || '',
         nutrition: { ...emptyNutrition(), ...(product.nutrition || {}) },
       });
     }
@@ -54,6 +55,7 @@ export default function CompraDetailPage() {
         price: Number(draft.price) || 0,
         quantity: Math.max(1, Number(draft.quantity) || 1),
         image: draft.image.trim(),
+        productUrl: draft.productUrl.trim(),
         nutrition: draft.nutrition,
       });
       setEditing(false);
@@ -169,6 +171,21 @@ export default function CompraDetailPage() {
               onChange={(nutrition) => setDraft({ ...draft, nutrition })}
             />
 
+            <div>
+              <label className="block text-xs font-semibold text-slate-600 uppercase tracking-wide mb-1">
+                Link del producto (Walmart)
+              </label>
+              <input
+                type="url"
+                placeholder="https://www.walmart.com/ip/..."
+                value={draft.productUrl}
+                onChange={(e) =>
+                  setDraft({ ...draft, productUrl: e.target.value })
+                }
+                className="w-full px-3 py-2.5 rounded-xl border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-brand-500"
+              />
+            </div>
+
             <div className="pt-2 space-y-2">
               <button
                 type="submit"
@@ -236,6 +253,18 @@ export default function CompraDetailPage() {
                     </div>
                   )}
                 </div>
+
+                {product.productUrl && (
+                  <a
+                    href={product.productUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="mt-4 w-full py-2.5 px-4 rounded-xl bg-blue-50 hover:bg-blue-100 border border-blue-200/80 text-blue-700 font-semibold text-sm inline-flex items-center justify-center gap-2 transition"
+                  >
+                    <span>Ver producto en Walmart</span>
+                    <ExternalLink className="w-4 h-4" />
+                  </a>
+                )}
               </div>
             </div>
 
