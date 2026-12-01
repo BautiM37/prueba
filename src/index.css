@@ -1,0 +1,25 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html,
+  body {
+    -webkit-tap-highlight-color: transparent;
+    overscroll-behavior-y: none;
+  }
+}
+
+.safe-top {
+  padding-top: env(safe-area-inset-top);
+}
+
+.safe-bottom {
+  padding-bottom: env(safe-area-inset-bottom);
+}
+
+/* Ticket / receipt scalloped edge helper */
+.ticket-divider {
+  background-image: radial-gradient(circle at 0 50%, #f8fafc 8px, transparent 8.5px),
+    radial-gradient(circle at 100% 50%, #f8fafc 8px, transparent 8.5px);
+}
