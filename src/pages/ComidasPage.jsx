@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
 import {
   ChevronRight,
@@ -22,10 +22,9 @@ import MealImageCollage, {
   getMealIngredientImages,
 } from '../components/MealImageCollage';
 
-function createEmptyMeal(category) {
+function createEmptyMeal() {
   return {
     title: '',
-    category,
     image: '',
     assignedDate: '',
     mealSlot: '',
@@ -35,20 +34,26 @@ function createEmptyMeal(category) {
   };
 }
 
+function mealSortKey(meal) {
+  const date = meal.assignedDate || '9999-99-99';
+  const slot = meal.mealSlot === 'mediodia' ? 0 : meal.mealSlot === 'noche' ? 1 : 2;
+  return `${date}-${slot}-${meal.title || ''}`;
+}
+
 export default function ComidasPage() {
   const { meals, products, days, addMeal, deleteMeal, loading } = useTrip();
-  const [category, setCategory] = useState('parque');
   const [editMode, setEditMode] = useState(false);
   const [showAdd, setShowAdd] = useState(false);
-  const [form, setForm] = useState(() => createEmptyMeal('parque'));
+  const [form, setForm] = useState(() => createEmptyMeal());
   const [saving, setSaving] = useState(false);
 
-  const filteredMeals = meals.filter(
-    (m) => (m.category || 'parque') === category
+  const sortedMeals = useMemo(
+    () => [...meals].sort((a, b) => mealSortKey(a).localeCompare(mealSortKey(b))),
+    [meals]
   );
 
   const handleOpenAdd = () => {
-    setForm(createEmptyMeal(category));
+    setForm(createEmptyMeal());
     setShowAdd(true);
   };
 
@@ -105,28 +110,6 @@ export default function ComidasPage() {
       />
 
       <div className="px-4 py-4 space-y-4">
-        {/* Top segmented toggle: parque / casa */}
-        <div className="grid grid-cols-2 p-1 rounded-2xl bg-slate-200/80">
-          {[
-            { value: 'parque', label: 'Parque' },
-            { value: 'casa', label: 'Casa' },
-          ].map((opt) => (
-            <button
-              key={opt.value}
-              type="button"
-              onClick={() => setCategory(opt.value)}
-              className={`py-2.5 rounded-xl text-sm font-bold transition ${
-                category === opt.value
-                  ? 'bg-white text-slate-900 shadow-sm'
-                  : 'text-slate-500 hover:text-slate-700'
-              }`}
-            >
-              {opt.label}
-            </button>
-          ))}
-        </div>
-
-        {/* Meals list */}
         {loading ? (
           <div className="space-y-3">
             {[1, 2, 3].map((n) => (
@@ -136,11 +119,11 @@ export default function ComidasPage() {
               />
             ))}
           </div>
-        ) : filteredMeals.length === 0 ? (
+        ) : sortedMeals.length === 0 ? (
           <div className="bg-white rounded-3xl border border-slate-200/80 px-6 py-12 text-center shadow-sm">
             <Utensils className="w-10 h-10 text-slate-300 mx-auto mb-2" />
             <p className="text-sm font-medium text-slate-500">
-              No hay comidas cargadas para {category}.
+              No hay comidas cargadas.
             </p>
             <p className="text-xs text-slate-400 mt-1">
               Tocá el botón + arriba para agregar una comida.
@@ -149,10 +132,11 @@ export default function ComidasPage() {
         ) : (
           <div className="bg-white rounded-3xl border border-slate-200/80 shadow-sm overflow-hidden">
             <ul className="divide-y divide-slate-100">
-              {filteredMeals.map((meal) => {
+              {sortedMeals.map((meal) => {
                 const stats = calculateMealStats(meal, products);
                 const dateTag = formatDateSlotTag(meal.assignedDate, meal.mealSlot);
                 const linkedDay = days.find((d) => d.date === meal.assignedDate);
+                const collageImages = getMealIngredientImages(meal, products);
 
                 return (
                   <li
@@ -176,8 +160,8 @@ export default function ComidasPage() {
                     >
                       <MealImageCollage
                         images={
-                          getMealIngredientImages(meal, products).length > 0
-                            ? getMealIngredientImages(meal, products)
+                          collageImages.length > 0
+                            ? collageImages
                             : meal.image
                             ? [meal.image]
                             : []
@@ -220,7 +204,6 @@ export default function ComidasPage() {
         )}
       </div>
 
-      {/* Add Meal Modal */}
       <ModalSheet
         open={showAdd}
         onClose={() => setShowAdd(false)}

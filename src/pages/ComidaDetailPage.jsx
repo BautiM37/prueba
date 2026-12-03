@@ -36,7 +36,6 @@ export default function ComidaDetailPage() {
     if (meal) {
       setDraft({
         title: meal.title || '',
-        category: meal.category || 'parque',
         image: meal.image || '',
         assignedDate: meal.assignedDate || '',
         mealSlot: meal.mealSlot || '',
@@ -169,9 +168,6 @@ export default function ComidaDetailPage() {
                   size="lg"
                   className="rounded-none border-0"
                 />
-                <span className="absolute top-3 left-3 px-3 py-1 rounded-full bg-slate-900/75 backdrop-blur-sm text-white text-xs font-semibold capitalize">
-                  {meal.category || 'parque'}
-                </span>
               </div>
 
               <div className="p-5 space-y-4">

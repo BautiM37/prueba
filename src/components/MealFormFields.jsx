@@ -48,29 +48,6 @@ export default function MealFormFields({ form, onChange }) {
         />
       </div>
 
-      {/* Category toggle */}
-      <div>
-        <label className="block text-xs font-semibold text-slate-600 uppercase tracking-wide mb-1">
-          Tipo
-        </label>
-        <div className="grid grid-cols-2 gap-2 p-1 rounded-xl bg-slate-100">
-          {['parque', 'casa'].map((cat) => (
-            <button
-              key={cat}
-              type="button"
-              onClick={() => onChange({ ...form, category: cat })}
-              className={`py-2 rounded-lg text-sm font-semibold capitalize transition ${
-                form.category === cat
-                  ? 'bg-white text-slate-900 shadow-sm'
-                  : 'text-slate-500'
-              }`}
-            >
-              {cat}
-            </button>
-          ))}
-        </div>
-      </div>
-
       {/* Assigned date & meal slot */}
       <div className="grid grid-cols-2 gap-3">
         <div>

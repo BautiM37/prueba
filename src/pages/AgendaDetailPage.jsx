@@ -59,9 +59,6 @@ function MealSlotCard({ label, icon: Icon, iconBg, slotMeals, products }) {
                   <p className="text-sm font-semibold text-slate-900 truncate">
                     {meal.title}
                   </p>
-                  <span className="text-[11px] font-medium text-slate-500 capitalize">
-                    {meal.category || 'parque'}
-                  </span>
                 </div>
                 <ChevronRight className="w-4 h-4 text-slate-400 shrink-0" />
               </Link>
@@ -252,10 +249,10 @@ export default function AgendaDetailPage() {
               >
                 <option value="">Sin comida asignada</option>
                 {meals.map((m) => (
-                  <option key={m.id} value={m.id}>
-                    {m.title} ({m.category})
-                  </option>
-                ))}
+                    <option key={m.id} value={m.id}>
+                      {m.title}
+                    </option>
+                  ))}
               </select>
             </div>
 
@@ -272,10 +269,10 @@ export default function AgendaDetailPage() {
               >
                 <option value="">Sin comida asignada</option>
                 {meals.map((m) => (
-                  <option key={m.id} value={m.id}>
-                    {m.title} ({m.category})
-                  </option>
-                ))}
+                    <option key={m.id} value={m.id}>
+                      {m.title}
+                    </option>
+                  ))}
               </select>
             </div>
 
