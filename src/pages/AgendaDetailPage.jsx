@@ -9,15 +9,17 @@ import {
   Moon,
   ChevronRight,
   Calendar,
-  Utensils,
 } from 'lucide-react';
 import { useTrip } from '../context/TripContext';
 import { parseTripDate } from '../lib/utils';
 import PageHeader from '../components/PageHeader';
 import ImagePicker from '../components/ImagePicker';
 import UniversalClosuresCard from '../components/UniversalClosuresCard';
+import MealImageCollage, {
+  getMealIngredientImages,
+} from '../components/MealImageCollage';
 
-function MealSlotCard({ label, icon: Icon, iconBg, slotMeals }) {
+function MealSlotCard({ label, icon: Icon, iconBg, slotMeals, products }) {
   return (
     <div className="bg-white rounded-2xl border border-slate-200/80 p-4 shadow-sm">
       <div className="flex items-center gap-2 mb-3">
@@ -33,34 +35,38 @@ function MealSlotCard({ label, icon: Icon, iconBg, slotMeals }) {
         </p>
       ) : (
         <div className="space-y-2">
-          {slotMeals.map((meal) => (
-            <Link
-              key={meal.id}
-              to={`/comidas/${meal.id}`}
-              className="flex items-center gap-3 p-2 rounded-xl bg-slate-50 hover:bg-slate-100/80 transition"
-            >
-              <div className="w-11 h-11 rounded-xl overflow-hidden bg-slate-200/70 shrink-0 flex items-center justify-center">
-                {meal.image ? (
-                  <img
-                    src={meal.image}
-                    alt={meal.title}
-                    className="w-full h-full object-cover"
-                  />
-                ) : (
-                  <Utensils className="w-4 h-4 text-slate-400" />
-                )}
-              </div>
-              <div className="flex-1 min-w-0">
-                <p className="text-sm font-semibold text-slate-900 truncate">
-                  {meal.title}
-                </p>
-                <span className="text-[11px] font-medium text-slate-500 capitalize">
-                  {meal.category || 'parque'}
-                </span>
-              </div>
-              <ChevronRight className="w-4 h-4 text-slate-400 shrink-0" />
-            </Link>
-          ))}
+          {slotMeals.map((meal) => {
+            const collageImages = getMealIngredientImages(meal, products);
+            return (
+              <Link
+                key={meal.id}
+                to={`/comidas/${meal.id}`}
+                className="flex items-center gap-3 p-2 rounded-xl bg-slate-50 hover:bg-slate-100/80 transition"
+              >
+                <MealImageCollage
+                  images={
+                    collageImages.length > 0
+                      ? collageImages
+                      : meal.image
+                      ? [meal.image]
+                      : []
+                  }
+                  alt={meal.title}
+                  size="sm"
+                  className="!w-11 !h-11 !rounded-xl shrink-0"
+                />
+                <div className="flex-1 min-w-0">
+                  <p className="text-sm font-semibold text-slate-900 truncate">
+                    {meal.title}
+                  </p>
+                  <span className="text-[11px] font-medium text-slate-500 capitalize">
+                    {meal.category || 'parque'}
+                  </span>
+                </div>
+                <ChevronRight className="w-4 h-4 text-slate-400 shrink-0" />
+              </Link>
+            );
+          })}
         </div>
       )}
     </div>
@@ -69,7 +75,7 @@ function MealSlotCard({ label, icon: Icon, iconBg, slotMeals }) {
 
 export default function AgendaDetailPage() {
   const { date } = useParams();
-  const { days, meals, updateDay, updateMeal } = useTrip();
+  const { days, meals, products, updateDay, updateMeal } = useTrip();
   const day = days.find((d) => d.date === date);
   const parsed = parseTripDate(date);
 
@@ -323,6 +329,7 @@ export default function AgendaDetailPage() {
               icon={Sun}
               iconBg="bg-amber-100 text-amber-600"
               slotMeals={noonMeals}
+              products={products}
             />
 
             <MealSlotCard
@@ -330,6 +337,7 @@ export default function AgendaDetailPage() {
               icon={Moon}
               iconBg="bg-indigo-100 text-indigo-600"
               slotMeals={nightMeals}
+              products={products}
             />
           </>
         )}

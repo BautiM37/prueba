@@ -111,7 +111,7 @@ export default function MealFormFields({ form, onChange }) {
       </div>
 
       <ImagePicker
-        label="Imagen (opcional)"
+        label="Imagen (solo si no hay ingredientes; si hay, se usa collage)"
         value={form.image}
         onChange={(image) => onChange({ ...form, image })}
       />

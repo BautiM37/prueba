@@ -4,7 +4,6 @@ import {
   Pencil,
   Check,
   X,
-  Utensils,
   Calendar,
   MapPin,
   Trash2,
@@ -19,6 +18,9 @@ import {
 import PageHeader from '../components/PageHeader';
 import MealFormFields from '../components/MealFormFields';
 import { NutritionCard } from '../components/NutritionCard';
+import MealImageCollage, {
+  getMealIngredientImages,
+} from '../components/MealImageCollage';
 
 export default function ComidaDetailPage() {
   const { id } = useParams();
@@ -154,16 +156,19 @@ export default function ComidaDetailPage() {
         ) : (
           <>
             <div className="bg-white rounded-3xl border border-slate-200/80 overflow-hidden shadow-sm">
-              <div className="h-56 bg-slate-100 flex items-center justify-center overflow-hidden relative">
-                {meal.image ? (
-                  <img
-                    src={meal.image}
-                    alt={meal.title}
-                    className="w-full h-full object-cover"
-                  />
-                ) : (
-                  <Utensils className="w-12 h-12 text-slate-300" />
-                )}
+              <div className="relative">
+                <MealImageCollage
+                  images={
+                    getMealIngredientImages(meal, products).length > 0
+                      ? getMealIngredientImages(meal, products)
+                      : meal.image
+                      ? [meal.image]
+                      : []
+                  }
+                  alt={meal.title}
+                  size="lg"
+                  className="rounded-none border-0"
+                />
                 <span className="absolute top-3 left-3 px-3 py-1 rounded-full bg-slate-900/75 backdrop-blur-sm text-white text-xs font-semibold capitalize">
                   {meal.category || 'parque'}
                 </span>

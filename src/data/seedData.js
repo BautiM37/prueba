@@ -971,66 +971,539 @@ export const INITIAL_PRODUCTS = [
 
 export const INITIAL_MEALS = [
   {
-    id: 'meal_wraps_pollo',
-    title: 'Wraps de Pollo Grillado',
-    category: 'casa',
-    image:
-      'https://images.unsplash.com/photo-1626700051175-6818013e1d4f?auto=format&fit=crop&w=600&q=80',
-    assignedDate: '2027-01-30',
-    mealSlot: 'noche',
-    ingredients: [],
-    manualPrice: 0,
-    manualNutrition: {
-      servingSize: '2 wraps',
-      calories: '',
-      protein: '',
-      carbs: '',
-      fat: '',
-      fiber: '',
-      sodium: '',
-      notes: 'Cena rápida al volver de Magic Kingdom.',
+    "id": "meal_29_mediodia",
+    "title": "Marketside Turkey Bacon Wrap",
+    "category": "casa",
+    "assignedDate": "2027-01-29",
+    "mealSlot": "mediodia",
+    "ingredients": [
+      {
+        "productId": "wm_105673300",
+        "servings": 2
+      }
+    ],
+    "manualPrice": 0,
+    "manualNutrition": {
+      "notes": "Llegada · Epcot"
     },
+    "createdAt": 1700001000000,
+    "image": ""
   },
   {
-    id: 'meal_mk_burger',
-    title: 'Cosmic Ray’s Angus Burger',
-    category: 'parque',
-    image:
-      'https://images.unsplash.com/photo-1568901346375-23c9450c58cd?auto=format&fit=crop&w=600&q=80',
-    assignedDate: '2027-01-30',
-    mealSlot: 'mediodia',
-    ingredients: [],
-    manualPrice: 14.99,
-    manualNutrition: {
-      servingSize: '1 combo',
-      calories: 820,
-      protein: 38,
-      carbs: 68,
-      fat: 42,
-      fiber: 4,
-      sodium: 1350,
-      notes: 'Tomorrowland, pedir por Mobile Order.',
+    "id": "meal_29_noche",
+    "title": "Pollo con penne",
+    "category": "casa",
+    "assignedDate": "2027-01-29",
+    "mealSlot": "noche",
+    "ingredients": [
+      {
+        "productId": "wm_160330922",
+        "servings": 0.75
+      },
+      {
+        "productId": "wm_10534084",
+        "servings": 1
+      }
+    ],
+    "manualPrice": 0,
+    "manualNutrition": {
+      "notes": "Cena en casa · Epcot"
     },
+    "createdAt": 1700001000001,
+    "image": ""
   },
   {
-    id: 'meal_butterbeer_lunch',
-    title: 'Fish & Chips en Leaky Cauldron',
-    category: 'parque',
-    image:
-      'https://images.unsplash.com/photo-1579208030886-b937da0925dc?auto=format&fit=crop&w=600&q=80',
-    assignedDate: '2027-01-31',
-    mealSlot: 'mediodia',
-    ingredients: [],
-    manualPrice: 18.99,
-    manualNutrition: {
-      servingSize: '1 plato',
-      calories: 910,
-      protein: 34,
-      carbs: 84,
-      fat: 46,
-      fiber: 5,
-      sodium: 1180,
-      notes: 'Diagon Alley, Universal Studios.',
+    "id": "meal_30_mediodia",
+    "title": "Marketside Apple and Pecan Salad",
+    "category": "casa",
+    "assignedDate": "2027-01-30",
+    "mealSlot": "mediodia",
+    "ingredients": [
+      {
+        "productId": "wm_18774319519",
+        "servings": 2
+      }
+    ],
+    "manualPrice": 0,
+    "manualNutrition": {
+      "notes": "Animal Kingdom"
     },
+    "createdAt": 1700001000002,
+    "image": ""
   },
+  {
+    "id": "meal_30_noche",
+    "title": "Dinner at Disney Springs",
+    "category": "parque",
+    "assignedDate": "2027-01-30",
+    "mealSlot": "noche",
+    "ingredients": [],
+    "manualPrice": 0,
+    "manualNutrition": {
+      "notes": "Cena en Disney Springs · precio a confirmar"
+    },
+    "createdAt": 1700001000003,
+    "image": ""
+  },
+  {
+    "id": "meal_31_mediodia",
+    "title": "Marketside Chicken Caesar Wrap",
+    "category": "casa",
+    "assignedDate": "2027-01-31",
+    "mealSlot": "mediodia",
+    "ingredients": [
+      {
+        "productId": "wm_141265177",
+        "servings": 2
+      }
+    ],
+    "manualPrice": 0,
+    "manualNutrition": {
+      "notes": "Outlet"
+    },
+    "createdAt": 1700001000004,
+    "image": ""
+  },
+  {
+    "id": "meal_31_noche",
+    "title": "Beef Tips con arroz integral",
+    "category": "casa",
+    "assignedDate": "2027-01-31",
+    "mealSlot": "noche",
+    "ingredients": [
+      {
+        "productId": "wm_10290929",
+        "servings": 1
+      },
+      {
+        "productId": "wm_13045034",
+        "servings": 0.5
+      }
+    ],
+    "manualPrice": 0,
+    "manualNutrition": {
+      "notes": "Cena en casa · Outlet"
+    },
+    "createdAt": 1700001000005,
+    "image": ""
+  },
+  {
+    "id": "meal_01_mediodia",
+    "title": "Marketside BBQ Chicken Wrap",
+    "category": "casa",
+    "assignedDate": "2027-02-01",
+    "mealSlot": "mediodia",
+    "ingredients": [
+      {
+        "productId": "wm_157813310",
+        "servings": 2
+      }
+    ],
+    "manualPrice": 0,
+    "manualNutrition": {
+      "notes": "Hollywood Studios"
+    },
+    "createdAt": 1700001000006,
+    "image": ""
+  },
+  {
+    "id": "meal_01_noche",
+    "title": "Marie Callender's Cheesy Chicken and Rice",
+    "category": "casa",
+    "assignedDate": "2027-02-01",
+    "mealSlot": "noche",
+    "ingredients": [
+      {
+        "productId": "wm_970096078",
+        "servings": 2
+      }
+    ],
+    "manualPrice": 0,
+    "manualNutrition": {
+      "notes": "Cena en casa · Hollywood Studios"
+    },
+    "createdAt": 1700001000007,
+    "image": ""
+  },
+  {
+    "id": "meal_02_mediodia",
+    "title": "Ensalada con Pollo",
+    "category": "casa",
+    "assignedDate": "2027-02-02",
+    "mealSlot": "mediodia",
+    "ingredients": [
+      {
+        "productId": "wm_421705528",
+        "servings": 0.1667
+      },
+      {
+        "productId": "wm_51259368",
+        "servings": 0.5
+      },
+      {
+        "productId": "wm_44390944",
+        "servings": 1
+      },
+      {
+        "productId": "wm_44390949",
+        "servings": 1
+      },
+      {
+        "productId": "wm_160330922",
+        "servings": 0.75
+      }
+    ],
+    "manualPrice": 0,
+    "manualNutrition": {
+      "notes": "Día libre · 2 huevos del cartón de 12"
+    },
+    "createdAt": 1700001000008,
+    "image": ""
+  },
+  {
+    "id": "meal_02_noche",
+    "title": "Carne picada con papas",
+    "category": "casa",
+    "assignedDate": "2027-02-02",
+    "mealSlot": "noche",
+    "ingredients": [
+      {
+        "productId": "wm_479601462",
+        "servings": 1
+      },
+      {
+        "productId": "wm_10447837",
+        "servings": 0.33
+      }
+    ],
+    "manualPrice": 0,
+    "manualNutrition": {
+      "notes": "Cena en casa · Día libre"
+    },
+    "createdAt": 1700001000009,
+    "image": ""
+  },
+  {
+    "id": "meal_03_mediodia",
+    "title": "Lunch at Magic Kingdom",
+    "category": "parque",
+    "assignedDate": "2027-02-03",
+    "mealSlot": "mediodia",
+    "ingredients": [],
+    "manualPrice": 0,
+    "manualNutrition": {
+      "notes": "Almuerzo en Magic Kingdom · precio a confirmar"
+    },
+    "createdAt": 1700001000010,
+    "image": ""
+  },
+  {
+    "id": "meal_03_noche",
+    "title": "Velveeta Cheesy Bowls Cheeseburger Mac",
+    "category": "casa",
+    "assignedDate": "2027-02-03",
+    "mealSlot": "noche",
+    "ingredients": [
+      {
+        "productId": "wm_27291199",
+        "servings": 2
+      }
+    ],
+    "manualPrice": 0,
+    "manualNutrition": {
+      "notes": "Cena en casa · Magic Kingdom"
+    },
+    "createdAt": 1700001000011,
+    "image": ""
+  },
+  {
+    "id": "meal_04_mediodia",
+    "title": "Marketside Chicken Caesar Wrap",
+    "category": "casa",
+    "assignedDate": "2027-02-04",
+    "mealSlot": "mediodia",
+    "ingredients": [
+      {
+        "productId": "wm_141265177",
+        "servings": 2
+      }
+    ],
+    "manualPrice": 0,
+    "manualNutrition": {
+      "notes": "Universal Studios"
+    },
+    "createdAt": 1700001000012,
+    "image": ""
+  },
+  {
+    "id": "meal_04_noche",
+    "title": "Marie Callender's Ginger Beef & Broccoli",
+    "category": "casa",
+    "assignedDate": "2027-02-04",
+    "mealSlot": "noche",
+    "ingredients": [
+      {
+        "productId": "wm_284565637",
+        "servings": 2
+      }
+    ],
+    "manualPrice": 0,
+    "manualNutrition": {
+      "notes": "Cena en casa · Universal Studios"
+    },
+    "createdAt": 1700001000013,
+    "image": ""
+  },
+  {
+    "id": "meal_05_mediodia",
+    "title": "Marketside BBQ Chicken Wrap",
+    "category": "casa",
+    "assignedDate": "2027-02-05",
+    "mealSlot": "mediodia",
+    "ingredients": [
+      {
+        "productId": "wm_157813310",
+        "servings": 2
+      }
+    ],
+    "manualPrice": 0,
+    "manualNutrition": {
+      "notes": "Outlet"
+    },
+    "createdAt": 1700001000014,
+    "image": ""
+  },
+  {
+    "id": "meal_05_noche",
+    "title": "Pollo con arroz y vegetales",
+    "category": "casa",
+    "assignedDate": "2027-02-05",
+    "mealSlot": "noche",
+    "ingredients": [
+      {
+        "productId": "wm_13045034",
+        "servings": 0.5
+      },
+      {
+        "productId": "wm_817042496",
+        "servings": 1
+      },
+      {
+        "productId": "wm_160330922",
+        "servings": 0.75
+      }
+    ],
+    "manualPrice": 0,
+    "manualNutrition": {
+      "notes": "Cena en casa · Outlet"
+    },
+    "createdAt": 1700001000015,
+    "image": ""
+  },
+  {
+    "id": "meal_06_mediodia",
+    "title": "Lunch at the Three Broomsticks",
+    "category": "parque",
+    "assignedDate": "2027-02-06",
+    "mealSlot": "mediodia",
+    "ingredients": [],
+    "manualPrice": 0,
+    "manualNutrition": {
+      "notes": "Islands of Adventure · precio a confirmar"
+    },
+    "createdAt": 1700001000016,
+    "image": ""
+  },
+  {
+    "id": "meal_06_noche",
+    "title": "Healthy Choice Chicken Marinara con papas",
+    "category": "casa",
+    "assignedDate": "2027-02-06",
+    "mealSlot": "noche",
+    "ingredients": [
+      {
+        "productId": "wm_37912485",
+        "servings": 2
+      },
+      {
+        "productId": "wm_10447837",
+        "servings": 0.33
+      }
+    ],
+    "manualPrice": 0,
+    "manualNutrition": {
+      "notes": "Cena en casa · Islands of Adventure"
+    },
+    "createdAt": 1700001000017,
+    "image": ""
+  },
+  {
+    "id": "meal_07_mediodia",
+    "title": "Sándwich de pavo ahumado",
+    "category": "casa",
+    "assignedDate": "2027-02-07",
+    "mealSlot": "mediodia",
+    "ingredients": [
+      {
+        "productId": "wm_10804551",
+        "servings": 0.5
+      },
+      {
+        "productId": "wm_12444458",
+        "servings": 0.25
+      },
+      {
+        "productId": "wm_18982565825",
+        "servings": 1
+      },
+      {
+        "productId": "wm_51259368",
+        "servings": 0.5
+      },
+      {
+        "productId": "wm_44390944",
+        "servings": 1
+      },
+      {
+        "productId": "wm_44390949",
+        "servings": 1
+      },
+      {
+        "productId": "wm_44391206",
+        "servings": 0.5
+      }
+    ],
+    "manualPrice": 0,
+    "manualNutrition": {
+      "notes": "Epic Universe"
+    },
+    "createdAt": 1700001000018,
+    "image": ""
+  },
+  {
+    "id": "meal_07_noche",
+    "title": "Penne con atún y crema",
+    "category": "casa",
+    "assignedDate": "2027-02-07",
+    "mealSlot": "noche",
+    "ingredients": [
+      {
+        "productId": "wm_10534084",
+        "servings": 1
+      },
+      {
+        "productId": "wm_33867594",
+        "servings": 0.25
+      },
+      {
+        "productId": "wm_24389396",
+        "servings": 1
+      }
+    ],
+    "manualPrice": 0,
+    "manualNutrition": {
+      "notes": "Cena en casa · Epic Universe"
+    },
+    "createdAt": 1700001000019,
+    "image": ""
+  },
+  {
+    "id": "meal_08_mediodia",
+    "title": "Lunch at The Burning Blade Tavern",
+    "category": "parque",
+    "assignedDate": "2027-02-08",
+    "mealSlot": "mediodia",
+    "ingredients": [],
+    "manualPrice": 0,
+    "manualNutrition": {
+      "notes": "Epic Universe · precio a confirmar"
+    },
+    "createdAt": 1700001000020,
+    "image": ""
+  },
+  {
+    "id": "meal_08_noche",
+    "title": "Annie Chun's Teriyaki Noodle Bowl",
+    "category": "casa",
+    "assignedDate": "2027-02-08",
+    "mealSlot": "noche",
+    "ingredients": [
+      {
+        "productId": "wm_15194465895",
+        "servings": 2
+      }
+    ],
+    "manualPrice": 0,
+    "manualNutrition": {
+      "notes": "Cena en casa · Epic Universe"
+    },
+    "createdAt": 1700001000021,
+    "image": ""
+  },
+  {
+    "id": "meal_09_mediodia",
+    "title": "Ensalada de atún y huevo",
+    "category": "casa",
+    "assignedDate": "2027-02-09",
+    "mealSlot": "mediodia",
+    "ingredients": [
+      {
+        "productId": "wm_33867594",
+        "servings": 0.5
+      },
+      {
+        "productId": "wm_44391206",
+        "servings": 0.5
+      },
+      {
+        "productId": "wm_44390944",
+        "servings": 1
+      },
+      {
+        "productId": "wm_735585383",
+        "servings": 0.5
+      },
+      {
+        "productId": "wm_421705528",
+        "servings": 0.1667
+      },
+      {
+        "productId": "wm_17319610458",
+        "servings": 0.5
+      }
+    ],
+    "manualPrice": 0,
+    "manualNutrition": {
+      "notes": "Día libre · 2 huevos del cartón de 12"
+    },
+    "createdAt": 1700001000022,
+    "image": ""
+  },
+  {
+    "id": "meal_09_noche",
+    "title": "Arroz con atún y vegetales",
+    "category": "casa",
+    "assignedDate": "2027-02-09",
+    "mealSlot": "noche",
+    "ingredients": [
+      {
+        "productId": "wm_13045034",
+        "servings": 0.5
+      },
+      {
+        "productId": "wm_33867594",
+        "servings": 0.25
+      },
+      {
+        "productId": "wm_817042496",
+        "servings": 1
+      }
+    ],
+    "manualPrice": 0,
+    "manualNutrition": {
+      "notes": "Cena en casa · Día libre"
+    },
+    "createdAt": 1700001000023,
+    "image": ""
+  }
 ];
