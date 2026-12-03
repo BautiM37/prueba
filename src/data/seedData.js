@@ -1043,7 +1043,7 @@ export const INITIAL_MEALS = [
       "notes": "Cena en Disney Springs · precio a confirmar"
     },
     "createdAt": 1700001000003,
-    "image": ""
+    "image": "https://images.unsplash.com/photo-1414235077428-338989a2e8c0?auto=format&fit=crop&w=900&q=80"
   },
   {
     "id": "meal_31_mediodia",
@@ -1195,7 +1195,7 @@ export const INITIAL_MEALS = [
       "notes": "Almuerzo en Magic Kingdom · precio a confirmar"
     },
     "createdAt": 1700001000010,
-    "image": ""
+    "image": "https://images.unsplash.com/photo-1568901346375-23c9450c58cd?auto=format&fit=crop&w=900&q=80"
   },
   {
     "id": "meal_03_noche",
@@ -1312,7 +1312,7 @@ export const INITIAL_MEALS = [
       "notes": "Islands of Adventure · precio a confirmar"
     },
     "createdAt": 1700001000016,
-    "image": ""
+    "image": "https://images.unsplash.com/photo-1544025162-d76694265947?auto=format&fit=crop&w=900&q=80"
   },
   {
     "id": "meal_06_noche",
@@ -1419,7 +1419,7 @@ export const INITIAL_MEALS = [
       "notes": "Epic Universe · precio a confirmar"
     },
     "createdAt": 1700001000020,
-    "image": ""
+    "image": "https://images.unsplash.com/photo-1553979459-d2229ba7433b?auto=format&fit=crop&w=900&q=80"
   },
   {
     "id": "meal_08_noche",
